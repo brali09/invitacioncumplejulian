@@ -165,8 +165,10 @@ section,header,footer{position:relative;padding:76px 26px;text-align:center;over
   var opened=false;
 
   var sw=document.getElementById('swipe'), swOn=false;
-  function swCheck(){ if(!sw) return; var top=(window.scrollY||document.documentElement.scrollTop)<80; sw.classList.toggle('show', swOn && top); }
-  function swStart(){ swOn=true; setTimeout(swCheck,900); }
+  function swCheck(){ if(!sw) return; var top=(window.scrollY||document.documentElement.scrollTop)<Math.max(260,window.innerHeight*.45); sw.classList.toggle('show', swOn && top); }
+  function swStart(){ swOn=true; window.scrollTo(0,0); setTimeout(swCheck,900); }
+  try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
+  window.scrollTo(0,0);
   window.addEventListener('scroll',swCheck,{passive:true});
   if(sw) sw.onclick=function(){ var n=document.querySelector('.wrap section'); if(n) n.scrollIntoView({behavior:'smooth'}); };
   function open(){
